@@ -1,6 +1,6 @@
 ---
 title: CoinStats
-description: Query Linea wallet balances, transactions, and token prices with the CoinStats API.
+description: Query Linea wallet balances, transactions, and DeFi positions with the CoinStats API.
 ---
 
 The [CoinStats API](https://coinstats.app/api?utm_source=linea&utm_medium=ecosystem_listing)
@@ -32,6 +32,17 @@ curl -H "X-API-KEY: YOUR_API_KEY" \
 
 For the most up-to-date data, sync the wallet's transactions first with
 `PATCH /wallet/transactions`.
+
+## Get DeFi positions
+
+Request the wallet's DeFi positions with the same address and connection ID:
+
+```bash
+curl -H "X-API-KEY: YOUR_API_KEY" \
+  "https://api.coinstats.app/v1/wallet/defi?address=YOUR_WALLET_ADDRESS&connectionId=linea-wallet"
+```
+
+The response covers staking, liquidity pool, and yield farming positions.
 
 ## Get started
 
