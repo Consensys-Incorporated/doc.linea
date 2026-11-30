@@ -6,14 +6,10 @@
     "prebuild": "node scripts/generate-glossary.js && node scripts/generateSocialCard.js && node scripts/updateCategories.js",
     "build": "docusaurus build",
     "postbuild": "node scripts/agent-docs/generate.js",
-    "prepare": "node scripts/husky-prepare.js",
     "clean-slate": "bash ./clean-slate.sh",
     "clear": "docusaurus clear",
     "deploy": "docusaurus deploy",
     "docusaurus": "docusaurus",
-    "format": "prettier --write \"{blog,docs,src,static}/(**/*).{md,mdx,ts,js,tsx,jsx,json}\"",
-    "format:docs": "prettier --write \"docs/**/*.{md,mdx}\"",
-    "format:docs:check": "prettier --check \"docs/**/*.{md,mdx}\"",
     "glossary:generate": "node scripts/generate-glossary.js",
     "lint": "npm run lint:js && npm run lint:style",
     "lint:js": "eslint .",
@@ -27,7 +23,6 @@
     "start": "docusaurus start",
     "swizzle": "docusaurus swizzle",
     "typecheck": "tsc",
-    "typecheck-staged": "tsc-files --noEmit",
     "write-heading-ids": "docusaurus write-heading-ids",
     "write-translations": "docusaurus write-translations"
   },
@@ -35,13 +30,6 @@
     "extends": [
       "@commitlint/config-conventional"
     ]
-  },
-  "lint-staged": {
-    "src/**/*.{ts,js,jsx,tsx}": "npm run lint:js:fix",
-    "**/*.{ts,tsx}": "npm run typecheck-staged",
-    "**/*.css": "npm run lint:style",
-    "**/*.{ts,js,tsx,jsx,json}": "prettier --write",
-    "**/*.{md,mdx}": "prettier --write"
   },
   "browserslist": {
     "production": [
@@ -66,7 +54,6 @@
     "@docusaurus/remark-plugin-npm2yarn": "3.10.2",
     "@docusaurus/theme-mermaid": "3.10.2",
     "@easyops-cn/docusaurus-search-local": "0.55.3",
-    "@intercom/messenger-js-sdk": "0.0.20",
     "@mdx-js/react": "3.1.1",
     "@r74tech/docusaurus-plugin-panzoom": "2.5.0",
     "axios": "1.20.0",
@@ -95,32 +82,31 @@
     "@eslint/compat": "2.1.1",
     "@eslint/eslintrc": "3.3.7",
     "@eslint/js": "9.39.5",
-    "@googleapis/sheets": "13.0.2",
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
     "@vercel/node": "5.10.2",
     "eslint": "9.39.5",
-    "eslint-config-prettier": "10.1.8",
     "eslint-import-resolver-typescript": "4.4.5",
     "eslint-plugin-import": "2.32.0",
     "eslint-plugin-jsx-a11y": "6.10.2",
-    "eslint-plugin-prettier": "5.5.7",
     "eslint-plugin-react": "7.37.5",
     "globals": "17.13.0",
     "google-auth-library": "10.9.1",
-    "googleapis-common": "8.0.3",
-    "husky": "9.1.7",
-    "lint-staged": "17.6.0",
-    "prettier": "3.9.10",
     "stylelint": "17.16.0",
     "stylelint-config-standard": "40.0.0",
-    "tsc-files": "1.1.4",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.0"
   },
   "engines": {
     "node": "24.22.3",
     "npm": ">=12.2.1"
+  },
+  "devEngines": {
+    "runtime": {
+      "name": "node",
+      "version": "24.22.3",
+      "onFail": "warn"
+    }
   },
   "overrides": {
     "@vercel/nft": {

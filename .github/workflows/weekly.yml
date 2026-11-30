@@ -14,7 +14,7 @@ permissions: {} # lock everything by default (least-privilege)
 jobs:
   linkCheck:
     name: Run link check
-    runs-on: ubuntu-24.04 # docs-link-check applies its Chrome sandbox fix on 24.04 only
+    runs-on: ubuntu-24.04 # docs-link-check applies its Chrome sandbox fix on 24.04 only; Renovate leaves this pinned (renovate.json)
     permissions:
       contents: read
     steps:
@@ -22,7 +22,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: LinkCheck
-        uses: Consensys-Incorporated/github-actions/docs-link-check@05bc3d85c6b139c6afc18516fb22e53d4efaecaf # main
+        uses: Consensys-Incorporated/github-actions/docs-link-check@b1b859363ac0a54a542a45dfb379d8b48e34a081 # 2.1.1
         with:
           CONFIG_FILE: .linkspector.yml
 
@@ -33,7 +33,7 @@ jobs:
     permissions: {}
     steps:
       - name: Slack Notification
-        uses: Consensys-Incorporated/github-actions/slack-notify@89c262a30cae735be99dc776f9556b796fb456ca # 1.0.0
+        uses: Consensys-Incorporated/github-actions/slack-notify@10825e5427095aae0ca5686db2caa5029d693a4f # 2.0.1
         with:
           SLACK_CHANNEL: ci-documentation
           SLACK_COLOR: danger

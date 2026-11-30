@@ -4,6 +4,10 @@ description: Find out all you need to know about the latest Linea versions.
 displayed_sidebar: changelogSidebar
 image: /img/socialCards/release-notes.jpg
 release_toc:
+  beta-v53:
+    label: Prover performance optimizations
+    mainnet: July 2026
+    sepolia: June 2026
   beta-v52:
     label: Small fields and contract upgrades
     mainnet: 1 April 2026
@@ -36,7 +40,7 @@ release_toc:
     label: Pectra hard fork
     date: 22-28 Oct 2025
   beta-v311:
-    mainnet: '6 October, 2025'
+    mainnet: 6 October, 2025
   beta-v31:
     mainnet: early/mid-August 2025
     sepolia: late July 2025
@@ -46,31 +50,31 @@ release_toc:
     sepolia: late July 2025
   beta-v20:
     label: 100% proven
-    mainnet: 'June 9, 2025'
+    mainnet: June 9, 2025
     sepolia: mid/late May 2025
   beta-v14:
-    date: 'April 28, 2025'
+    date: April 28, 2025
   beta-v13:
-    mainnet: 'March 3, 2025'
-    sepolia: 'February 18, 2025'
+    mainnet: March 3, 2025
+    sepolia: February 18, 2025
   beta-v12:
     mainnet: with Beta v2
-    sepolia: 'February 4, 2025'
+    sepolia: February 4, 2025
   beta-v11:
     mainnet: with Beta v2
-    sepolia: 'September 26, 2024'
+    sepolia: September 26, 2024
   beta-v10:
     phase: Phased release
   alpha-v42:
     label: Linea bridge improvements
-    mainnet: 'March 26, 2025'
-    sepolia: 'March 18, 2025'
+    mainnet: March 26, 2025
+    sepolia: March 18, 2025
   alpha-v41:
-    mainnet: 'February 4, 2025'
-    sepolia: 'January 28, 2025'
+    mainnet: February 4, 2025
+    sepolia: January 28, 2025
   alpha-v40:
-    mainnet: 'December 16, 2024'
-    sepolia: 'November 27, 2024'
+    mainnet: December 16, 2024
+    sepolia: November 27, 2024
   alpha-v36:
     label: Block size changes
     mainnet: September 25
@@ -95,7 +99,7 @@ release_toc:
     sepolia: July 30
   alpha-v33:
     label: Block time reduction
-    mainnet: 'June 11, 10:00 UTC'
+    mainnet: June 11, 10:00 UTC
     sepolia: June 3
   alpha-v32:
     label: Gas optimization
@@ -105,7 +109,7 @@ release_toc:
     mainnet: May 14
   alpha-v30:
     label: EIP-4844
-    date: 'March 26, 2024'
+    date: March 26, 2024
   february-2024:
     phase: Monthly release notes
   alpha-v2:
@@ -143,17 +147,21 @@ that allows users to submit L2 transactions directly to the L1.
 
 */}
 
-<div id="beta-v54" className="legacy-anchor" /><div id="beta-v53" className="legacy-anchor" />
+## Beta v5.3
 
-<details open className="contrast-card">
-<summary>Upcoming releases</summary>
+<ChangelogDate sectionId="beta-v53" />
 
-Timings are targets and can move.
+<ChangelogEntry tag="performance">
 
-- **Beta v5.3** &middot; Prover performance optimizations &mdash; Linea Mainnet Q4 2026
-- **Beta v5.4** &middot; Finality under 30min &mdash; Linea Mainnet Q4 2026
+Optimizes the limitless prover to reduce proof generation time. Ships with prover 7.5.0.
 
-</details>
+</ChangelogEntry>
+
+<ChangelogEntry tag="upgrade">
+
+Upgrades the `LineaRollup` contract with support for future [forced transactions](../protocol/forced-transactions.mdx), deploys the address filter, and adds a new verifier. Executed via [Security Council nonce 77 (L1)](./security-council-record.mdx); see the [audit reports](https://github.com/LFDT-Lineth/lineth-monorepo/blob/main/docs/audits.md).
+
+</ChangelogEntry>
 
 <div id="small-fields" className="legacy-anchor" />
 
@@ -595,7 +603,7 @@ limited to one per account and registering requires completion of [Proof of Huma
 As the system leverages CCIP Read, which enables L1 to trustlessly query the Linea Names registry
 through an offchain gateway, Linea Names domains resolve on L1.
 
-For Linea Names support, see the [Linea support page](/support).
+For Linea Names help, see the [Linea Help page](/support).
 
 **CCIP Read**
 
