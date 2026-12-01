@@ -177,8 +177,8 @@ const config = {
       navbar: {
         logo: {
           alt: "Linea",
-          src: "img/Linea_docs_logo.svg",
-          srcDark: "img/Linea_docs_logo_dark.svg",
+          src: "img/Linea_logo.svg",
+          srcDark: "img/Linea_logo_dark.svg",
         },
         items: [
           {
