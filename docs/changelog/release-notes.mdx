@@ -140,7 +140,7 @@ import { ChangelogEntry, ChangelogDate, ChangelogSubtitle } from "@site/src/comp
 
 <ChangelogEntry tag="feature">
 
-Introduces [forced transactions](../protocol/forced-transactions.mdx), a manual submission mechanism
+Introduces [forced transactions](https://docs.lineth.io/protocol/forced-transactions), a manual submission mechanism
 that allows users to submit L2 transactions directly to the L1.
 
 </ChangelogEntry>
@@ -159,7 +159,7 @@ Optimizes the limitless prover to reduce proof generation time. Ships with prove
 
 <ChangelogEntry tag="upgrade">
 
-Upgrades the `LineaRollup` contract with support for future [forced transactions](../protocol/forced-transactions.mdx), deploys the address filter, and adds a new verifier. Executed via [Security Council nonce 77 (L1)](./security-council-record.mdx); see the [audit reports](https://github.com/LFDT-Lineth/lineth-monorepo/blob/main/docs/audits.md).
+Upgrades the `LineaRollup` contract with support for future [forced transactions](https://docs.lineth.io/protocol/forced-transactions), deploys the address filter, and adds a new verifier. Executed via [Security Council nonce 77 (L1)](./security-council-record.mdx); see the [audit reports](https://github.com/LFDT-Lineth/lineth-monorepo/blob/main/docs/audits.md).
 
 </ChangelogEntry>
 
@@ -183,7 +183,7 @@ Upgrades the `LineaRollup` contract with support for future [forced transactions
 Upgrades Linea's core rollup, bridge, and messaging contracts and deploys a new verifier to support Pause Cooldown and Dynamic Chain Configuration. Executed via [Security Council nonces 70 (L1) and 52 (L2)](./security-council-record.mdx); see the [audit reports](https://github.com/LFDT-Lineth/lineth-monorepo/blob/main/docs/audits.md#modularization-pause-cooldown-and-dynamic-chain-configuration).
 
 - **Pause Cooldown.** Adds a new pause mechanism for Linea's core contracts, including an Emergency Pauser account managed by Linea's security operations team. This replaces the previous governance-managed pause process and ensures no non-Security-Council member can pause indefinitely, supporting the user exit window expected for L2Beat Stage 1.
-- **Dynamic Chain Configuration (DCC).** Lets the verifier use chain-specific settings at proof verification time, so each [Linea stack](../stack/index.mdx) network can use its own verifier deployment without requiring a new prover circuit for each chain.
+- **Dynamic Chain Configuration (DCC).** Lets the verifier use chain-specific settings at proof verification time, so each [Linea stack](https://docs.lineth.io) network can use its own verifier deployment without requiring a new prover circuit for each chain.
 
 </ChangelogEntry>
 
@@ -205,7 +205,7 @@ Implements [Yield Boost](../network/overview/yield-boost), a protocol-level mech
 
 <ChangelogEntry tag="upgrade">
 
-Introduces [EIP-7702](/protocol/eip-7702), enabling gasless transactions, batch transactions, and session keys. No user action or migration required.
+Introduces [EIP-7702](../network/overview/eip-7702.mdx), enabling gasless transactions, batch transactions, and session keys. No user action or migration required.
 
 </ChangelogEntry>
 
@@ -363,7 +363,7 @@ Note that the higher throughput will not be enabled until the sequencer limits a
 100% of EVM operations are covered by our zero-knowledge proofs, guaranteeing
 the integrity of all onchain data when sequencing is decentralized. Linea is the first zkEVM
 to be completely proven.
-- Reworks [prover limits](../protocol/architecture/prover/module-limits.mdx) to reduce infrastructure costs and
+- Reworks [prover limits](https://docs.lineth.io/protocol/architecture/prover/module-limits) to reduce infrastructure costs and
 reduce instances of transactions reverting due to exceeding limits.
 - Upgrades the dictionary to improve compression and reduce the costs of L1 data availability by
 7.5%.
@@ -1230,7 +1230,7 @@ to a push model. It also improves EVM prover coverage, and provides batch confla
 
 This entry covers Linea's June 2023 Goerli testnet release. The contracts below are
 testnet contracts and have since been superseded. Audit reports for Linea Mainnet
-contracts are listed on the [Security audits](../protocol/reference/security-audits.mdx) page.
+contracts are listed on the [Security audits](https://docs.lineth.io/reference/security-audits) page.
 
 :::
 
@@ -1258,7 +1258,7 @@ contracts are listed on the [Security audits](../protocol/reference/security-aud
 
 **Canonical Token Bridge**
 
-Major changes are applied to the Canonical Token Bridge as described in our [documentation](../protocol/architecture/bridge/canonical-token-bridge.mdx).
+Major changes are applied to the Canonical Token Bridge as described in our [documentation](https://docs.lineth.io/protocol/architecture/bridge/canonical-token-bridge).
 
 - **L1 (Goerli)**
 

@@ -25,7 +25,7 @@ function HomepageHeader() {
         </p>
         <p className={clsx(styles.subtitle)}>
           Linea is the public zkEVM network.{" "}
-          <Link className={styles.subtitleLink} to="/protocol/linea-vs-lineth">
+          <Link className={styles.subtitleLink} to="https://docs.lineth.io">
             Lineth
           </Link>{" "}
           is the open-source stack that powers it.
@@ -55,7 +55,7 @@ export default function Home(): React.ReactNode {
           Design your own <strong>Lineth</strong> chain
         </>
       ),
-      link: "/stack",
+      link: "https://docs.lineth.io",
       description: (
         <>
           Design and deploy a custom Ethereum-compatible network using Lineth.
@@ -69,7 +69,7 @@ export default function Home(): React.ReactNode {
           Learn about the <strong>protocol</strong>
         </>
       ),
-      link: "/protocol",
+      link: "https://docs.lineth.io/protocol",
       description: (
         <>
           Explore how Lineth processes transactions, generates proofs, and
@@ -108,7 +108,7 @@ export default function Home(): React.ReactNode {
     <>
       <Layout
         title={`Welcome`}
-        description="Documentation for Linea Mainnet, the public zkEVM network, and Lineth, the open-source rollup stack that powers it.">
+        description="Documentation for Linea Mainnet, the public zkEVM network powered by Lineth, the open-source rollup stack.">
         <HomepageHeader />
         <main>
           <CardGrid cards={startBuildingCards} />

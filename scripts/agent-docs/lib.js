@@ -18,14 +18,6 @@ const GROUPS = [
     test: (route) => route === "/network" || route.startsWith("/network/"),
   },
   {
-    title: "Protocol",
-    test: (route) => route === "/protocol" || route.startsWith("/protocol/"),
-  },
-  {
-    title: "Stack",
-    test: (route) => route === "/stack" || route.startsWith("/stack/"),
-  },
-  {
     title: "Reference",
     test: (route) =>
       route === "/reference" ||
@@ -442,11 +434,7 @@ function htmlToMarkdown({ html, route, metadata, baseUrl = DEFAULT_BASE_URL }) {
   );
 }
 
-function shouldIgnoreGeneratedDocEmphasisArtifacts(route) {
-  return normalizeRoute(route).startsWith("/reference/smart-contracts/");
-}
-
-function addMarkdownIgnoreAttributes(html, { route } = {}) {
+function addMarkdownIgnoreAttributes(html) {
   const $ = cheerio.load(html);
   $(
     [
@@ -455,14 +443,6 @@ function addMarkdownIgnoreAttributes(html, { route } = {}) {
       ".menu-content",
     ].join(","),
   ).attr("data-markdown-ignore", "");
-
-  if (shouldIgnoreGeneratedDocEmphasisArtifacts(route)) {
-    $("p, li")
-      .filter(function isGeneratedDocEmphasisArtifact() {
-        return $(this).text().trim().startsWith("_");
-      })
-      .attr("data-markdown-ignore", "");
-  }
 
   return $.html();
 }
@@ -623,9 +603,7 @@ function generateAgentDocs({
 
     const docMetadata = metadata.get(route) || {};
     const html = fs.readFileSync(htmlPath, "utf8");
-    const htmlWithMarkdownIgnores = addMarkdownIgnoreAttributes(html, {
-      route,
-    });
+    const htmlWithMarkdownIgnores = addMarkdownIgnoreAttributes(html);
     fs.writeFileSync(htmlPath, htmlWithMarkdownIgnores);
     const markdown = htmlToMarkdown({
       html: htmlWithMarkdownIgnores,

@@ -24,8 +24,7 @@ from the start.
 
 Ask the user for anything they haven't already provided:
 
-1. **Tab**: which tab is this for? (Linea Mainnet, Lineth Stack, Protocol, Reference,
-   Changelog)
+1. **Tab**: which tab is this for? (Documentation, Reference, Changelog)
 2. **Content type**: concept/explanation, how-to guide, reference, or tutorial?
 3. **Topic**: what is the page about?
 4. **File path**: where should the file live? Suggest one based on the tab and topic if
@@ -71,8 +70,7 @@ Fill in the scaffold with content based on what the user provides:
 - Identify the audience for this tab (`content-structure.mdc`) and write for it.
 - Define jargon on first use (`editorial-voice.mdc`).
 - Use the correct casing for Linea/Lineth, components, and roles
-  (`terminology.mdc`). Check `/protocol/linea-vs-lineth` if you're unsure which product a
-  claim belongs to.
+  (`terminology.mdc`).
 - Mark anything you can't verify with `[VERIFY]` rather than guessing.
 - No marketing language or superlatives ("best-in-class", "powerful", "seamless").
 
@@ -83,8 +81,7 @@ Before finishing, check:
 - [ ] Frontmatter has `title` and `description`, no manual `image` field.
 - [ ] Opening answers "what" and "why" in one to two sentences.
 - [ ] Structure matches the content type and neighboring pages.
-- [ ] Terminology and casing match `terminology.mdc` and the canonical
-  `/protocol/linea-vs-lineth` page.
+- [ ] Terminology and casing match `terminology.mdc`.
 - [ ] Any unverified values are marked `[VERIFY]`.
 - [ ] Links are relative where possible, with descriptive text.
 - [ ] Code samples have language tags and are placed near the bottom of the page.

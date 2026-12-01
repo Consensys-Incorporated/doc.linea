@@ -107,6 +107,14 @@ const config = {
   themeConfig:
     /* @type {import('@docusaurus/preset-classic').ThemeConfig} */
     {
+      announcementBar: {
+        id: "lineth_docs_moved",
+        content:
+          'The Lineth stack and protocol docs have moved to <a href="https://docs.lineth.io">docs.lineth.io</a>.',
+        backgroundColor: "var(--linea-brand-purple)",
+        textColor: "#ffffff",
+        isCloseable: true,
+      },
       colorMode: {
         defaultMode: "dark",
         disableSwitch: false,
@@ -177,20 +185,8 @@ const config = {
             type: "doc",
             docId: "network/index",
             position: "left",
-            label: "Linea Mainnet",
+            label: "Documentation",
             activeBaseRegex: "^/network(/|$)",
-          },
-          {
-            type: "doc",
-            docId: "stack/index",
-            position: "left",
-            label: "Lineth Stack",
-          },
-          {
-            type: "doc",
-            docId: "protocol/index",
-            position: "left",
-            label: "Protocol",
           },
           {
             type: "doc",
