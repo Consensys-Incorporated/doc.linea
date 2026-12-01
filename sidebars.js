@@ -295,6 +295,11 @@ const sidebars = {
       collapsible: false,
       items: ["reference/lineth-sdk"],
     },
+    {
+      type: "doc",
+      id: "reference/security-audits",
+      label: "Security audits",
+    },
     { type: "doc", id: "reference/glossary", label: "Glossary" },
   ],
   changelogSidebar: [
