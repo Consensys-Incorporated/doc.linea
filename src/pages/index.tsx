@@ -1,6 +1,5 @@
 import React from "react";
 import clsx from "clsx";
-import Link from "@docusaurus/Link";
 import CardGrid from "@site/src/components/CardGrid";
 import ContributeBanner from "@site/src/components/ContributeBanner";
 
@@ -21,14 +20,7 @@ function HomepageHeader() {
       <div className="container">
         <h1 className={clsx("hero__title", styles.title)}>Linea Docs</h1>
         <p className={clsx("hero__subtitle", styles.subtitle)}>
-          Everything you need to build onchain.
-        </p>
-        <p className={clsx(styles.subtitle)}>
-          Linea is the public zkEVM network.{" "}
-          <Link className={styles.subtitleLink} to="/protocol/linea-vs-lineth">
-            Lineth
-          </Link>{" "}
-          is the open-source stack that powers it.
+          Everything you need to build on Linea, the public zkEVM network.
         </p>
       </div>
     </header>
@@ -40,10 +32,25 @@ export default function Home(): React.ReactNode {
     {
       title: (
         <>
-          Build on <strong>Linea</strong>
+          Learn about <strong>Linea</strong>
         </>
       ),
       link: "/network",
+      description: (
+        <>
+          How Linea handles finality, pricing, and state recovery, and how it
+          differs from Ethereum.
+        </>
+      ),
+      iconSrc: "/img/card_icon_understand.png",
+    },
+    {
+      title: (
+        <>
+          Build on <strong>Linea</strong>
+        </>
+      ),
+      link: "/network/build",
       description: (
         <>Build, launch, and grow your application on Linea Mainnet.</>
       ),
@@ -52,31 +59,14 @@ export default function Home(): React.ReactNode {
     {
       title: (
         <>
-          Design your own <strong>Lineth</strong> chain
+          Run a <strong>node</strong>
         </>
       ),
-      link: "/stack",
+      link: "/network/how-to/run-a-node",
       description: (
-        <>
-          Design and deploy a custom Ethereum-compatible network using Lineth.
-        </>
+        <>Sync and operate a Linea node with your preferred client.</>
       ),
       iconSrc: "/img/card_icon_launch.png",
-    },
-    {
-      title: (
-        <>
-          Learn about the <strong>protocol</strong>
-        </>
-      ),
-      link: "/protocol",
-      description: (
-        <>
-          Explore how Lineth processes transactions, generates proofs, and
-          finalizes state.
-        </>
-      ),
-      iconSrc: "/img/card_icon_understand.png",
     },
   ];
 
@@ -108,7 +98,7 @@ export default function Home(): React.ReactNode {
     <>
       <Layout
         title={`Welcome`}
-        description="Documentation for Linea Mainnet, the public zkEVM network, and Lineth, the open-source rollup stack that powers it.">
+        description="Documentation for Linea Mainnet, the public zkEVM network powered by Lineth, the open-source rollup stack.">
         <HomepageHeader />
         <main>
           <CardGrid cards={startBuildingCards} />

@@ -50,8 +50,8 @@ including in your report. Instead:
 
 ## Step 2: Identify the tab and content type
 
-Read the file path to determine which tab it's in (`docs/network`, `docs/protocol`,
-`docs/stack`, `docs/reference`, `docs/changelog`) and load `.cursor/rules/content-structure.mdc`
+Read the file path to determine which tab it's in (`docs/network`,
+`docs/reference`, `docs/changelog`) and load `.cursor/rules/content-structure.mdc`
 for the expected audience, tone, and structure for that tab.
 
 ## Step 3: Review against the rule files
@@ -71,8 +71,8 @@ of truth for full criteria:
 ### Terminology (`terminology.mdc`)
 
 - `dapp`, `onchain`, `offchain` casing correct.
-- Linea vs. Lineth used correctly for this tab. Cross-check
-  `/protocol/linea-vs-lineth` rather than assuming.
+- Linea vs. Lineth used correctly for this tab. Cross-check `terminology.mdc`
+  rather than assuming.
 - Component/role capitalization (Coordinator, Sequencer, Prover, and so on) is consistent
   within the page, with no mid-page drift.
 - Do not use "Linea Enterprise" as a product or offering name. Prefer "Lineth" for the
@@ -90,7 +90,7 @@ of truth for full criteria:
 - An issue exists and is linked from the PR (see CONTRIBUTING.md).
 - `vercel.json` has a permanent redirect if the page was moved, renamed, or removed, and
   every internal link that pointed at the old path is updated too.
-- `docs/reference/smart-contracts/` wasn't hand-edited (it's auto-generated).
+- `docs/reference/glossary.mdx` wasn't hand-edited (it's auto-generated).
 
 ### Content and accuracy
 
@@ -116,7 +116,7 @@ existing published content that hasn't been reconciled yet.
 ```
 ## Content review: <file>
 
-### Tab: <linea mainnet | lineth stack | protocol | reference | changelog>
+### Tab: <documentation | reference | changelog>
 
 ### Summary
 - X issues found
@@ -129,7 +129,7 @@ existing published content that hasn't been reconciled yet.
 - Line 12: Passive voice. "The block number can be specified..." -> "Specify the block number..."
 
 ### Terminology
-- Line 8: "Lineth" used where the claim is Linea-specific. Check /protocol/linea-vs-lineth.
+- Line 8: "Lineth" used where the claim is Linea-specific. Check terminology.mdc.
 
 ### Formatting
 - Line 45: Link text is "click here". Use descriptive link text.

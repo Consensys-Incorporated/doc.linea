@@ -27,7 +27,6 @@ function createFixture() {
   <url><loc>https://docs.linea.build/</loc></url>
   <url><loc>https://docs.linea.build/network/quickstart</loc></url>
   <url><loc>https://docs.linea.build/reference/apis/token-api/reference</loc></url>
-  <url><loc>https://docs.linea.build/reference/smart-contracts/messageservice/l1/l1messagemanager</loc></url>
   <url><loc>https://docs.linea.build/search</loc></url>
 </urlset>`,
   );
@@ -134,21 +133,6 @@ function createFixture() {
 
   writeFile(
     root,
-    "build/reference/smart-contracts/messageservice/l1/l1messagemanager.html",
-    `<!doctype html><html><head>
-      <link rel="alternate" type="text/plain" href="/llms.txt">
-      <link rel="alternate" type="text/markdown" href="/reference/smart-contracts/messageservice/l1/l1messagemanager.md">
-    </head><body>
-      <main><article>
-        <h1>L1MessageManager</h1>
-        <p>_Generated contract doc emphasis artifact.</p>
-        <p>Contract docs body.</p>
-      </article></main>
-    </body></html>`,
-  );
-
-  writeFile(
-    root,
     ".docusaurus/docusaurus-plugin-content-docs/default/site-docs-network-quickstart-index-mdx.json",
     JSON.stringify({
       title: "Get started",
@@ -201,7 +185,6 @@ test("generates markdown variants and a complete markdown-linked llms.txt", () =
     "/",
     "/network/quickstart",
     "/reference/apis/token-api/reference",
-    "/reference/smart-contracts/messageservice/l1/l1messagemanager",
   ]);
 
   const pageMarkdown = fs.readFileSync(
@@ -240,19 +223,6 @@ test("generates markdown variants and a complete markdown-linked llms.txt", () =
   );
   assert.doesNotMatch(pageMarkdown, /Was this page helpful/);
 
-  const contractMarkdown = fs.readFileSync(
-    path.join(
-      root,
-      "build/reference/smart-contracts/messageservice/l1/l1messagemanager.md",
-    ),
-    "utf8",
-  );
-  assert.match(contractMarkdown, /Contract docs body\./);
-  assert.doesNotMatch(
-    contractMarkdown,
-    /Generated contract doc emphasis artifact/,
-  );
-
   const redocMarkdown = fs.readFileSync(
     path.join(root, "build/reference/apis/token-api/reference.md"),
     "utf8",
@@ -277,16 +247,6 @@ test("generates markdown variants and a complete markdown-linked llms.txt", () =
   assert.match(
     quickstartHtml,
     /_Legitimate underscore-led content should stay\./,
-  );
-  assert.match(
-    fs.readFileSync(
-      path.join(
-        root,
-        "build/reference/smart-contracts/messageservice/l1/l1messagemanager.html",
-      ),
-      "utf8",
-    ),
-    /<p data-markdown-ignore="">_Generated contract doc emphasis artifact\.<\/p>/,
   );
   assert.match(
     fs.readFileSync(
@@ -315,7 +275,7 @@ test("groups API and Reference routes together under Reference", () => {
       "  <url><loc>https://docs.linea.build/search</loc></url>",
       [
         "  <url><loc>https://docs.linea.build/reference</loc></url>",
-        "  <url><loc>https://docs.linea.build/reference/component-configuration/linea-besu-plugin-options</loc></url>",
+        "  <url><loc>https://docs.linea.build/reference/glossary</loc></url>",
         "  <url><loc>https://docs.linea.build/search</loc></url>",
       ].join("\n"),
     );
@@ -333,12 +293,12 @@ test("groups API and Reference routes together under Reference", () => {
   );
   writeFile(
     root,
-    "build/reference/component-configuration/linea-besu-plugin-options.html",
+    "build/reference/glossary.html",
     `<!doctype html><html><head>
       <link rel="alternate" type="text/plain" href="/llms.txt">
-      <link rel="alternate" type="text/markdown" href="/reference/component-configuration/linea-besu-plugin-options.md">
+      <link rel="alternate" type="text/markdown" href="/reference/glossary.md">
     </head><body>
-      <main><article><h1>Linea Besu plugin configuration reference</h1><p>Plugin options.</p></article></main>
+      <main><article><h1>Glossary</h1><p>Glossary terms.</p></article></main>
     </body></html>`,
   );
 
@@ -357,10 +317,7 @@ test("groups API and Reference routes together under Reference", () => {
     /\/reference\/apis\/token-api\/reference\.md/,
   );
   assert.match(referenceSection[1], /\/reference\.md/);
-  assert.match(
-    referenceSection[1],
-    /\/reference\/component-configuration\/linea-besu-plugin-options\.md/,
-  );
+  assert.match(referenceSection[1], /\/reference\/glossary\.md/);
   assert.doesNotMatch(llms, /## API reference/);
 });
 
@@ -380,8 +337,8 @@ test("checks llms.txt coverage, markdown links, and page directives", () => {
 
   assert.equal(report.ok, true);
   assert.equal(report.failures.length, 0);
-  assert.equal(report.coveredRoutes, 4);
-  assert.equal(report.totalRoutes, 4);
+  assert.equal(report.coveredRoutes, 3);
+  assert.equal(report.totalRoutes, 3);
 });
 
 test("generates markdown for built pages with alternates outside the sitemap", () => {

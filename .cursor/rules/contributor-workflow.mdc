@@ -42,8 +42,8 @@ docs app and does not apply `vercel.json`; confirm a new redirect on the Vercel 
 
 ## Auto-generated content
 
-`docs/reference/smart-contracts/` is automatically generated. Don't hand-edit it; change
-the generator/source instead.
+`docs/reference/glossary.mdx` is automatically generated from `src/lib/glossary.json`.
+Don't hand-edit it; change the source and run `npm run glossary:generate` instead.
 
 ## Factual accuracy
 
