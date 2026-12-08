@@ -458,6 +458,7 @@ export default function App() {
 
 Replace `YOUR_ORGANIZATION_ID` and `YOUR_AUTH_PROXY_CONFIG_ID` with the values from your
 dashboard.
+`AppContent` stands in for your dapp's own components.
 
 :::note
 
@@ -471,9 +472,9 @@ This keeps your root layout a server component.
 
 Create a component that calls `handleLogin` from the `useTurnkey` hook.
 `handleLogin` opens the Turnkey login modal with the methods you enabled in the dashboard.
-For example, create `ConnectButton.js` in your `/components` directory:
+For example, create `ConnectButton.tsx` in your `/components` directory:
 
-```js
+```tsx
 import { useTurnkey } from "@turnkey/react-wallet-kit";
 
 export function ConnectButton() {
@@ -499,7 +500,11 @@ const turnkeyConfig: TurnkeyProviderConfig = {
 
 export default function App() {
   return (
-    <TurnkeyProvider config={turnkeyConfig}>
+    <TurnkeyProvider
+      config={turnkeyConfig}
+      callbacks={{
+        onError: (error) => console.error("Turnkey error:", error),
+      }}>
       <ConnectButton />
     </TurnkeyProvider>
   );
@@ -519,12 +524,16 @@ or Linea Sepolia as the chain:
 import { useTurnkey } from "@turnkey/react-wallet-kit";
 import { createAccount } from "@turnkey/viem";
 import { createWalletClient, http, type Account } from "viem";
-import { linea } from "viem/chains";
+import { linea, lineaSepolia } from "viem/chains";
 
 export function useLineaWalletClient() {
   const { httpClient, wallets, fetchWalletAccounts } = useTurnkey();
 
   return async () => {
+    if (wallets.length === 0) {
+      throw new Error("Log in with Turnkey first");
+    }
+
     const [walletAccount] = await fetchWalletAccounts({ wallet: wallets[0] });
 
     const account = await createAccount({
