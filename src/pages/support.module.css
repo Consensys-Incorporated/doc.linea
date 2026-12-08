@@ -101,23 +101,6 @@
   margin-bottom: 12px;
 }
 
-.resourceTitle {
-  align-items: center;
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.resourceTitle span {
-  margin-bottom: 0;
-}
-
-.resourceIcon {
-  flex: 0 0 auto;
-  height: 24px;
-  width: 24px;
-}
-
 .resourceCard p {
   color: var(--linea-text-secondary);
   line-height: 1.5;

@@ -62,11 +62,6 @@
   color: var(--linea-black) !important;
 }
 
-.icon {
-  width: 14px;
-  height: 14px;
-}
-
 .buttonText {
   position: relative;
   top: 2px;
