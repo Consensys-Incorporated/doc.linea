@@ -110,7 +110,7 @@
   },
   "overrides": {
     "@vercel/nft": {
-      "glob": "14.0.2"
+      "glob": "14.0.6"
     },
     "@vercel/node": {
       "path-to-regexp": "6.3.0",
@@ -120,15 +120,18 @@
       "ajv": "8.20.0"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "11.0.1"
+      "minimatch": "11.0.10"
     },
     "deepmerge": "4.1.2",
     "rimraf": {
-      "glob": "14.0.2"
+      "glob": "14.0.6"
     },
     "serialize-javascript": "7.1.4",
     "tinypool": "2.2.0",
-    "websocket-driver": "0.8.3"
+    "websocket-driver": "0.8.3",
+    "@mapbox/node-pre-gyp": {
+      "tar": "8.0.2"
+    }
   },
   "allowScripts": {
     "@swc/core": false,

@@ -400,3 +400,156 @@ export default function App() {
 ```
 
 Now if you run your dapp with `npm run dev`, the Privy modal will appear when you click the button.
+
+## Turnkey
+
+[Turnkey](https://docs.turnkey.com/) provides embedded wallet infrastructure.
+Its [React Wallet Kit](https://docs.turnkey.com/solutions/embedded-wallets/integration-guide/react/getting-started)
+includes a prebuilt login modal where users can sign in with a passkey, email, SMS, a social
+login, or an external wallet, and then use their Turnkey wallet on Linea.
+
+Install the React Wallet Kit, Viem, and the Turnkey Viem signer:
+
+```bash
+npm install @turnkey/react-wallet-kit @turnkey/viem viem
+```
+
+### Set up Turnkey dashboard
+
+[Sign up for Turnkey](https://app.turnkey.com/) to access the dashboard.
+
+In the dashboard:
+
+1. Enable the Auth Proxy, and choose the login methods you want to offer.
+2. Copy your organization ID and Auth Proxy config ID. You need both in your dapp code.
+
+See the Turnkey
+[organization setup guide](https://docs.turnkey.com/solutions/embedded-wallets/integration-guide/react/getting-started#turnkey-organization-setup)
+for details.
+
+### Add the provider
+
+Wrap your dapp contents in the `TurnkeyProvider` component, and import the kit's stylesheet so
+the login modal renders correctly:
+
+```tsx
+"use client";
+
+import { TurnkeyProvider, TurnkeyProviderConfig } from "@turnkey/react-wallet-kit";
+import "@turnkey/react-wallet-kit/styles.css";
+
+const turnkeyConfig: TurnkeyProviderConfig = {
+  organizationId: "YOUR_ORGANIZATION_ID",
+  authProxyConfigId: "YOUR_AUTH_PROXY_CONFIG_ID",
+};
+
+export default function App() {
+  return (
+    <TurnkeyProvider
+      config={turnkeyConfig}
+      callbacks={{
+        onError: (error) => console.error("Turnkey error:", error),
+      }}>
+      <AppContent />
+    </TurnkeyProvider>
+  );
+}
+```
+
+Replace `YOUR_ORGANIZATION_ID` and `YOUR_AUTH_PROXY_CONFIG_ID` with the values from your
+dashboard.
+`AppContent` stands in for your dapp's own components.
+
+:::note
+
+If you use the Next.js App Router, put the provider in a separate client component (for example,
+`app/providers.tsx`) and import the stylesheet in `app/layout.tsx`.
+This keeps your root layout a server component.
+
+:::
+
+### Add the component
+
+Create a component that calls `handleLogin` from the `useTurnkey` hook.
+`handleLogin` opens the Turnkey login modal with the methods you enabled in the dashboard.
+For example, create `ConnectButton.tsx` in your `/components` directory:
+
+```tsx
+import { useTurnkey } from "@turnkey/react-wallet-kit";
+
+export function ConnectButton() {
+  const { handleLogin } = useTurnkey();
+
+  return <button onClick={() => handleLogin()}>Connect wallet</button>;
+}
+```
+
+Import the component and insert it into the dapp:
+
+```tsx
+"use client";
+
+import { TurnkeyProvider, TurnkeyProviderConfig } from "@turnkey/react-wallet-kit";
+import "@turnkey/react-wallet-kit/styles.css";
+import { ConnectButton } from "../components/ConnectButton";
+
+const turnkeyConfig: TurnkeyProviderConfig = {
+  organizationId: "YOUR_ORGANIZATION_ID",
+  authProxyConfigId: "YOUR_AUTH_PROXY_CONFIG_ID",
+};
+
+export default function App() {
+  return (
+    <TurnkeyProvider
+      config={turnkeyConfig}
+      callbacks={{
+        onError: (error) => console.error("Turnkey error:", error),
+      }}>
+      <ConnectButton />
+    </TurnkeyProvider>
+  );
+}
+```
+
+Run your dapp with `npm run dev`, and click the button to open the Turnkey login modal.
+
+### Configure Linea
+
+Turnkey wallets aren't tied to a specific chain, so you select Linea when you create a Viem wallet
+client.
+Use `@turnkey/viem` to turn the user's Turnkey wallet account into a Viem account, then pass Linea
+or Linea Sepolia as the chain:
+
+```tsx
+import { useTurnkey } from "@turnkey/react-wallet-kit";
+import { createAccount } from "@turnkey/viem";
+import { createWalletClient, http, type Account } from "viem";
+import { linea, lineaSepolia } from "viem/chains";
+
+export function useLineaWalletClient() {
+  const { httpClient, wallets, fetchWalletAccounts } = useTurnkey();
+
+  return async () => {
+    if (wallets.length === 0) {
+      throw new Error("Log in with Turnkey first");
+    }
+
+    const [walletAccount] = await fetchWalletAccounts({ wallet: wallets[0] });
+
+    const account = await createAccount({
+      client: httpClient!,
+      organizationId: walletAccount.organizationId,
+      signWith: walletAccount.address,
+      ethereumAddress: walletAccount.address,
+    });
+
+    return createWalletClient({
+      account: account as Account,
+      chain: linea, // or lineaSepolia
+      transport: http(),
+    });
+  };
+}
+```
+
+Use the returned wallet client to sign messages and send transactions on Linea.
