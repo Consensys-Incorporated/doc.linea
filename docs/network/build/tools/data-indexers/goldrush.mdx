@@ -1,0 +1,51 @@
+---
+title: GoldRush
+description: Structured onchain data for Linea Mainnet through a REST API.
+---
+
+[GoldRush](https://goldrush.dev/?utm_source=linea&utm_medium=partner-docs) is a blockchain data API that serves structured onchain data for Linea Mainnet and 100+ other chains with one API key.
+Responses use the same schema on every chain, so switching chains means changing one path parameter (`linea-mainnet`).
+
+## What you can do
+
+The GoldRush APIs let applications on Linea:
+
+- **Read wallet balances**: ERC-20, NFT and native balances, with token prices.
+- **Fetch transaction history**: every transaction for an address, with decoded log events and gas usage.
+- **Query logs and blocks**: event logs by contract address or topic hash, block details and gas prices.
+- **Look up token holders**: current holders of a token.
+- **Connect AI agents**: query the same data from MCP clients through the [GoldRush MCP Server](https://goldrush.dev/docs/goldrush-mcp-server/?utm_source=linea&utm_medium=partner-docs).
+
+For the endpoints available on Linea, see the [GoldRush Linea page](https://goldrush.dev/docs/chains/linea?utm_source=linea&utm_medium=partner-docs).
+
+## Quick example
+
+Get the token balances of an address on Linea Mainnet:
+
+```bash
+curl -X GET "https://api.covalenthq.com/v1/linea-mainnet/address/0xc882b111a75c0c657fc507c04fbfcd2cc984f071/balances_v2/" \
+  -H "Authorization: Bearer $GOLDRUSH_API_KEY"
+```
+
+The same request with the [GoldRush TypeScript SDK](https://www.npmjs.com/package/@covalenthq/client-sdk):
+
+```bash
+npm install @covalenthq/client-sdk
+```
+
+```ts
+import { GoldRushClient } from "@covalenthq/client-sdk";
+
+const client = new GoldRushClient(process.env.GOLDRUSH_API_KEY ?? "");
+const resp = await client.BalanceService.getTokenBalancesForWalletAddress(
+  "linea-mainnet",
+  "0xc882b111a75c0c657fc507c04fbfcd2cc984f071",
+);
+console.log(resp.data?.items);
+```
+
+## Get started
+
+- [Get a free API key](https://goldrush.dev/platform/auth/register/?utm_source=linea&utm_medium=partner-docs)
+- [Read the GoldRush docs](https://goldrush.dev/docs/?utm_source=linea&utm_medium=partner-docs)
+- [Browse the API reference](https://goldrush.dev/docs/api-reference/foundational-api/balances/get-token-balances-for-address?utm_source=linea&utm_medium=partner-docs)
