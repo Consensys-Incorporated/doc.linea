@@ -15,7 +15,9 @@ import ContentVisibility from "@theme/ContentVisibility";
 import styles from "./styles.module.css";
 import ToolingCTA from "../../../components/ToolingCTA";
 import CopyPageButton from "../../../components/CopyPageButton";
-import FeedbackWidget from "../../../components/FeedbackWidget";
+import FeedbackWidget, {
+  FEEDBACK_WIDGET_ENABLED,
+} from "../../../components/FeedbackWidget";
 
 const RELEASE_NOTES_PERMALINK = "/changelog/release-notes";
 
@@ -160,7 +162,9 @@ export default function DocItemLayout({ children }) {
             )}
             <DocItemContent>{children}</DocItemContent>
             <ToolingCTA />
-            <FeedbackWidget key={metadata.permalink} />
+            {FEEDBACK_WIDGET_ENABLED && (
+              <FeedbackWidget key={metadata.permalink} />
+            )}
             <div data-markdown-ignore className="article-footer-wrapper">
               <DocItemFooter />
             </div>

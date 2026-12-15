@@ -331,12 +331,21 @@ const config = {
       ],
     },
   plugins: [
-    [
-      "@docusaurus/plugin-google-tag-manager",
-      {
-        containerId: "GTM-TB58STH",
-      },
-    ],
+    // Tag Manager is off until this site has a container the consortium owns.
+    // Google cannot transfer GTM-TB58STH to another account.
+    // 1. Create a container in the consortium's Tag Manager account.
+    // 2. Replace GTM-XXXXXXX and uncomment the plugin below.
+    // 3. In that container, add a Custom Event trigger for docs_feedback.
+    //    The feedback widget pushes that event with page_url, rating, and reason.
+    // 4. Point the Vercel env vars GITHUB_REPO and GITHUB_TOKEN at the
+    //    consortium repository, then set FEEDBACK_WIDGET_ENABLED to true in
+    //    src/components/FeedbackWidget/index.tsx.
+    // [
+    //   "@docusaurus/plugin-google-tag-manager",
+    //   {
+    //     containerId: "GTM-XXXXXXX",
+    //   },
+    // ],
     "@r74tech/docusaurus-plugin-panzoom",
     function excludeApiPlugin() {
       return {
