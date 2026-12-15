@@ -255,9 +255,6 @@ const config = {
                 label: "Privacy policy",
                 href: "https://linea.build/privacy-policy",
               },
-              {
-                html: "<button id='manage-cookie-btn'>Manage cookie</button>",
-              },
             ],
           },
           {
@@ -379,119 +376,6 @@ const config = {
     "@docusaurus/theme-mermaid",
   ],
   headTags: [
-    {
-      tagName: "script",
-      attributes: {},
-      innerHTML: `
-        (function() {
-          var nativeFetch = window.fetch;
-          var nativeWorker = window.Worker;
-          var origin = location.origin;
-          var recoveredScripts = Object.create(null);
-
-          window.Osano = window.Osano || function() {
-            (window.Osano.data = window.Osano.data || []).push(arguments);
-          };
-
-          function getInputUrl(input) {
-            if (typeof input === 'string') return input;
-            if (typeof URL !== 'undefined' && input instanceof URL) return input.href;
-            if (input && typeof input.url === 'string') return input.url;
-            return null;
-          }
-
-          function normalizeUrl(input) {
-            var inputUrl = getInputUrl(input);
-            if (!inputUrl) return null;
-
-            try {
-              return new URL(inputUrl, origin).href;
-            } catch (e) {
-              return null;
-            }
-          }
-
-          function isFirstPartyRuntimeScriptUrl(input) {
-            var normalizedUrl = normalizeUrl(input);
-            if (!normalizedUrl) return false;
-
-            try {
-              var url = new URL(normalizedUrl);
-              if (url.origin !== origin) return false;
-              return url.pathname.indexOf('/assets/js/') === 0 || url.pathname.indexOf('/js/') === 0;
-            } catch (e) {
-              return false;
-            }
-          }
-
-          function isSameOriginRequest(input) {
-            var inputUrl = getInputUrl(input);
-            if (!inputUrl) return false;
-
-            try {
-              return new URL(inputUrl, origin).origin === origin;
-            } catch (e) {
-              return false;
-            }
-          }
-
-          function evaluateScriptSource(code, src) {
-            // Evaluate in global scope so Rspack chunk payload can register itself.
-            (0, eval)(code + '\\n//# sourceURL=' + src);
-          }
-
-          function recoverBlockedScript(src) {
-            var scriptUrl = normalizeUrl(src);
-            if (!scriptUrl || !isFirstPartyRuntimeScriptUrl(scriptUrl)) return;
-            if (recoveredScripts[scriptUrl] === 'loading' || recoveredScripts[scriptUrl] === 'loaded') return;
-
-            var fetchFn = nativeFetch || window.fetch;
-            if (typeof fetchFn !== 'function') return;
-
-            recoveredScripts[scriptUrl] = 'loading';
-            fetchFn
-              .call(window, scriptUrl, { credentials: 'same-origin' })
-              .then(function(response) {
-                if (!response || !response.ok) throw new Error('Unable to recover blocked script');
-                return response.text();
-              })
-              .then(function(source) {
-                evaluateScriptSource(source, scriptUrl);
-                recoveredScripts[scriptUrl] = 'loaded';
-              })
-              .catch(function() {
-                recoveredScripts[scriptUrl] = 'failed';
-              });
-          }
-
-          window.Osano('onScriptBlocked', function(src) {
-            recoverBlockedScript(src);
-          });
-
-          function restoreEssentialRuntimeApis() {
-            if (window.fetch !== nativeFetch) {
-              var blockedFetch = window.fetch;
-              window.fetch = function(input, init) {
-                if (isSameOriginRequest(input)) {
-                  return nativeFetch.call(window, input, init);
-                }
-                return blockedFetch.call(window, input, init);
-              };
-            }
-            if (window.Worker !== nativeWorker) {
-              window.Worker = nativeWorker;
-            }
-          }
-          window.Osano('onInitialized', restoreEssentialRuntimeApis);
-        })();
-      `,
-    },
-    {
-      tagName: "script",
-      attributes: {
-        src: "https://cmp.osano.com/AzZMxHTbQDOQD8c1J/c6086d9d-3cdb-4b84-b5ee-0acab1ebdd42/osano.js",
-      },
-    },
     {
       tagName: "link",
       attributes: {

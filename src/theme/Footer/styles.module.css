@@ -47,25 +47,6 @@
   text-decoration: none;
 }
 
-.footer .cookieBtn {
-  font-family: AtypDisplay, sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 0.28px;
-  line-height: 1;
-  color: var(--linea-text-primary);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  white-space: nowrap;
-  transition: color 0.2s ease;
-}
-
-.footer .cookieBtn:hover {
-  color: var(--linea-brand-purple) !important;
-}
-
 .socialIcons {
   display: flex;
   align-items: center;

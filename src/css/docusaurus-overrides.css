@@ -1024,10 +1024,7 @@ html[class*="docs-doc-id-api"] .theme-doc-sidebar-container {
 [class*="sidebarViewport"] .thin-scrollbar {
   background-color: var(--page-background);
   margin: 0;
-  /* Bottom padding clears the fixed Osano cookie control and the
-     "Opt-Out Signal Honored" label, which sit over the sidebar's bottom
-     edge. Without it, the last item cannot scroll above them. */
-  padding: 10px 16px 96px;
+  padding: 10px 16px;
   border-radius: 0;
   flex: 1 1 auto !important;
   min-height: 0 !important;
@@ -1036,12 +1033,6 @@ html[class*="docs-doc-id-api"] .theme-doc-sidebar-container {
   /* Override Infima's scrollbar-width:thin which disables ::-webkit-scrollbar
      pseudo-elements in Chrome 121+. Setting to auto lets webkit styles take over. */
   scrollbar-width: auto !important;
-}
-
-/* Mobile doc sidebar is the navbar's secondary panel, not sidebarViewport.
-   Same clearance so the last item can scroll above the cookie control. */
-.navbar-sidebar__item .theme-doc-sidebar-menu {
-  padding-bottom: 96px;
 }
 
 /* Force sidebar scrollbar always visible (macOS hides overlay scrollbars) */

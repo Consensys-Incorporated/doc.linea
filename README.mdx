@@ -1,7 +1,5 @@
 # Linea documentation
 
-[![Build](https://github.com/Consensys-Incorporated/doc.linea/actions/workflows/build.yml/badge.svg?branch=main)](https://github.com/Consensys-Incorporated/doc.linea/actions/workflows/build.yml)
-[![Security scan](https://github.com/Consensys-Incorporated/doc.linea/actions/workflows/security-code-scanner.yml/badge.svg?branch=main)](https://github.com/Consensys-Incorporated/doc.linea/actions/workflows/security-code-scanner.yml)
 [![License](https://img.shields.io/github/license/Consensys-Incorporated/doc.linea)](https://github.com/Consensys-Incorporated/doc.linea/blob/main/LICENSE)
 
 Source for [`docs.linea.build`](https://docs.linea.build/), the official Linea
@@ -194,35 +192,14 @@ how to contribute to the glossary and additional Consensys docs resources.
 
 ## Quality checks before pushing
 
-Run these locally before opening or updating a PR, to mirror what CI runs:
+Run these locally before opening or updating a PR:
 
 ```bash
 npm run lint        # ESLint + Stylelint
 npm run lint:style  # CSS only
 npm run typecheck   # TypeScript
+npm run build       # Production build
 ```
-
-Spelling and style (Vale) and link checking run automatically in CI on your PR.
-The main linter, Vale, checks spelling, formatting, and adherence to various
-style guides. Please pay attention to its suggestions and warnings: these will
-not prevent your PR from building, but you should address them nevertheless. See
-our
-[guidance on using Vale](https://docs-template.consensys.com/contribute/run-vale)
-for more information.
-
-## Continuous integration
-
-The following GitHub Actions workflows run on pull requests:
-
-| Workflow                | Trigger                            | Description                                                     |
-| ----------------------- | ---------------------------------- | --------------------------------------------------------------- |
-| `build`                 | PR and push to `main`              | Builds the Docusaurus site                                      |
-| `lint`                  | PR to `main`                       | Runs ESLint and Stylelint                                       |
-| `spelling`              | PR to `main`                       | Vale spelling and style check (advisory, won't block the build) |
-| `links`                 | PR to `main`                       | Link checking with Linkspector                                  |
-| `case`                  | PR to `main` (on `docs/**`)        | Enforces filename and casing conventions                        |
-| `weekly`                | Weekly schedule, manual dispatch   | Scheduled checks                                                |
-| `security-code-scanner` | PR and push to `main`              | Security code scanning                                          |
 
 ## Commit conventions
 
