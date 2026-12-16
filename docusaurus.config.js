@@ -338,7 +338,8 @@ const config = {
     // 3. In that container, add a Custom Event trigger for docs_feedback.
     //    The feedback widget pushes that event with page_url, rating, and reason.
     // 4. Point the Vercel env vars GITHUB_REPO and GITHUB_TOKEN at this
-    //    repository's new owner, then set FEEDBACK_WIDGET_ENABLED to true in
+    //    repository's new owner, then set FEEDBACK_API_ENABLED to true in
+    //    api/feedback.ts and FEEDBACK_WIDGET_ENABLED to true in
     //    src/components/FeedbackWidget/index.tsx.
     // [
     //   "@docusaurus/plugin-google-tag-manager",

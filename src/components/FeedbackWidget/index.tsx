@@ -11,8 +11,9 @@ declare global {
 }
 
 // Hidden until Tag Manager is enabled in docusaurus.config.js. Unhide only
-// after a new container ID is set and GITHUB_REPO / GITHUB_TOKEN no longer
-// point at Consensys. The widget code stays in place.
+// after a new container ID is set, GITHUB_REPO / GITHUB_TOKEN no longer point
+// at Consensys, and FEEDBACK_API_ENABLED is true in api/feedback.ts. The
+// widget code stays in place.
 export const FEEDBACK_WIDGET_ENABLED = false;
 
 export default function FeedbackWidget(): React.ReactNode {

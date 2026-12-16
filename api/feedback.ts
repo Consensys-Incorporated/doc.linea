@@ -47,7 +47,15 @@ async function createGitHubIssue(pageUrl: string, reason: string): Promise<void>
 
 // ---------- Handler ----------
 
+// Off until Tag Manager is enabled. Turn this on together with
+// FEEDBACK_WIDGET_ENABLED. See the note in docusaurus.config.js.
+export const FEEDBACK_API_ENABLED: boolean = false;
+
 export default async function handler(req: VercelRequest, res: VercelResponse) {
+  if (!FEEDBACK_API_ENABLED) {
+    return res.status(503).json({ error: "feedback is disabled" });
+  }
+
   if (req.method !== "POST") {
     return res.status(405).json({ error: "Method not allowed" });
   }
@@ -73,6 +81,10 @@ export default async function handler(req: VercelRequest, res: VercelResponse) {
 
   // Negative + reason → GitHub issue
   if (rating === "no" && cleanReason) {
+    if (!process.env.GITHUB_REPO || !process.env.GITHUB_TOKEN) {
+      return res.status(500).json({ error: "feedback is not configured" });
+    }
+
     try {
       await createGitHubIssue(pageUrl, cleanReason);
     } catch (err) {
