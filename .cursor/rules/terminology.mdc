@@ -3,7 +3,6 @@ description: Required spelling, casing, and naming for product terms and technic
 globs:
   - docs/**/*.{mdx,md}
   - .github/vale/**
-  - .github/workflows/spelling.yml
 alwaysApply: false
 ---
 
@@ -47,8 +46,10 @@ them at random on the same page.
 
 ## Spelling
 
-Pull requests run Vale spelling. A warning means Vale does not recognize a word in a
-changed documentation file.
+Vale no longer runs automatically. The only Vale file in this repo is
+`.github/vale/accept.txt`, a vocabulary list. To check a file locally, install
+Vale and supply your own config. A warning means Vale does not recognize a word
+in a changed documentation file.
 
 - If the word is a typo, correct it in the documentation.
 - If the word is a real term this change introduces, add one pattern to

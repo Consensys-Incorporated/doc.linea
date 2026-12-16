@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 import ThemedImage from "@theme/ThemedImage";
 import { XIcon, GitHubIcon, LinkedInIcon } from "@site/src/components/icons";
 import styles from "./styles.module.css";
@@ -29,29 +29,6 @@ const SOCIAL_LINKS = [
 ];
 
 export default function FooterWrapper() {
-  useEffect(() => {
-    const handleManageCookie = () => {
-      if (
-        typeof window !== "undefined" &&
-        window.Osano &&
-        window.Osano.cm &&
-        typeof window.Osano.cm.showDrawer === "function"
-      ) {
-        window.Osano.cm.showDrawer("osano-cm-dom-info-dialog-open");
-      } else {
-        console.warn(
-          "Osano cookie management script is not yet loaded. Please try again in a moment.",
-        );
-      }
-    };
-    const cookieBtn = document.getElementById("manage-cookie-btn");
-    if (!cookieBtn) return;
-    cookieBtn.addEventListener("click", handleManageCookie);
-    return () => {
-      cookieBtn.removeEventListener("click", handleManageCookie);
-    };
-  }, []);
-
   return (
     <footer className={styles.footer}>
       <a
@@ -74,9 +51,6 @@ export default function FooterWrapper() {
             {label}
           </a>
         ))}
-        <button id="manage-cookie-btn" className={styles.cookieBtn}>
-          Manage Cookies
-        </button>
       </nav>
 
       <div className={styles.socialIcons}>
