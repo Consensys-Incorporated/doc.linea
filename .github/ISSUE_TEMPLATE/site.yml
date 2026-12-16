@@ -42,7 +42,7 @@ body:
       label: Affected pages
       description: "One page per line. Give the public URL and the repo path. If the page does not exist yet, give the proposed path. For site work, give the workflow or config path."
       placeholder: |
-        https://docs.linea.build/protocol/linea-vs-lineth — docs/protocol/linea-vs-lineth.mdx
+        https://docs.linea.build/network/overview/transaction-finality — docs/network/overview/transaction-finality.mdx
     validations:
       required: true
   - type: textarea

@@ -55,14 +55,14 @@ such as dapps, libraries, or tooling. If your submission is in this category:
 
 If you're stumped by Linea, Lineth, or zero-knowledge jargon: we maintain an open source
 glossary at
-[`/protocol/reference/zero-knowledge-glossary`](https://docs.linea.build/protocol/reference/zero-knowledge-glossary).
+[`/reference/glossary`](https://docs.linea.build/reference/glossary).
 The glossary page is generated, so don't edit it directly:
 
 1. [Fork the repo](https://github.com/Consensys-Incorporated/doc.linea/fork).
 2. Add your term, in alphabetical order, to `src/lib/glossary.json` with a `term` and a
    `definition`. Keep definitions to a short paragraph or two.
 3. Run `npm run glossary:generate` to regenerate
-   `docs/protocol/reference/zero-knowledge-glossary.mdx` from `src/lib/glossary.json`.
+   `docs/reference/glossary.mdx` from `src/lib/glossary.json`.
 4. Open a pull request and tag us for review.
 
 To show a glossary term as a hover tooltip inline in a page, import and use the

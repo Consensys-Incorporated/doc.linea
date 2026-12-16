@@ -15,16 +15,8 @@ import styles from "./styles.module.css";
 /** Map each docs sidebar to its top-level navbar section. */
 const SIDEBAR_SECTIONS = {
   networkSidebar: {
-    label: "Linea Mainnet",
+    label: "Documentation",
     href: "/network",
-  },
-  stackSidebar: {
-    label: "Lineth Stack",
-    href: "/stack",
-  },
-  protocolSidebar: {
-    label: "Protocol",
-    href: "/protocol",
   },
   referenceSidebar: {
     label: "Reference",
@@ -87,8 +79,8 @@ export default function DocBreadcrumbs() {
   const sectionItem = getSectionItem(sidebar?.name);
 
   // Always include the top-level section. On section landing pages the first
-  // crumb is the same route (e.g. Overview → /stack); replace it
-  // with the section label so we show "Lineth Stack" instead of omitting it.
+  // crumb is the same route (e.g. Overview → /network); replace it
+  // with the section label so we show "Documentation" instead of omitting it.
   let allItems = breadcrumbs;
   if (sectionItem) {
     const sectionHref = normalizeHref(sectionItem.href);

@@ -10,7 +10,7 @@ import GithubSlugger from "github-slugger";
 import glossaryData from "@site/src/lib/glossary.json";
 import styles from "./styles.module.css";
 
-const DEFAULT_ROUTE_PATH = "/protocol/reference/zero-knowledge-glossary";
+const DEFAULT_ROUTE_PATH = "/reference/glossary";
 
 // Render inline `code` spans in a definition string, since the tooltip renders
 // plain text rather than running it through MDX. Links are flattened to their

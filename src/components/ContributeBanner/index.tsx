@@ -1,7 +1,7 @@
 import React from "react";
 import clsx from "clsx";
 import Link from "@docusaurus/Link";
-import { GitHubIcon } from "@site/src/components/icons";
+import { ArrowIcon } from "@site/src/components/icons";
 import styles from "./styles.module.css";
 
 export default function ContributeBanner(): React.ReactNode {
@@ -11,15 +11,13 @@ export default function ContributeBanner(): React.ReactNode {
       <div className={styles.bannerContainer}>
         <div className={styles.banner}>
           <div className={styles.content}>
-            <h2 className={styles.title}>Contribute to Lineth</h2>
+            <h2 className={styles.title}>Learn about Lineth</h2>
             <p className={styles.description}>
-              Join the Lineth developer community and learn how to contribute.
+              Lineth is the open-source ZK-rollup stack that powers Linea. Learn about the Lineth protocol and how to deploy your own network.
             </p>
-            <Link
-              className={styles.button}
-              to="https://github.com/LFDT-Lineth/lineth-monorepo">
-              <GitHubIcon width="14" height="14" className={styles.icon} />
-              <span className={styles.buttonText}>Contribute</span>
+            <Link className={styles.button} to="https://docs.lineth.io">
+              <span className={styles.buttonText}>Lineth docs</span>
+              <ArrowIcon width="14" height="14" aria-hidden="true" />
             </Link>
           </div>
           <div className={styles.illustration}>

@@ -7,9 +7,7 @@ this Docusaurus v3 documentation site, [`docs.linea.build`](https://docs.linea.b
 
 | Tab | Directory | Documents |
 | --- | --- | --- |
-| Linea Mainnet | `docs/network` | Linea Mainnet |
-| Lineth Stack | `docs/stack` | Lineth (the operator stack) |
-| Protocol | `docs/protocol` | Lineth (the protocol) |
+| Documentation | `docs/network` | Linea Mainnet |
 | Reference | `docs/reference` | Linea and Lineth |
 | Changelog | `docs/changelog` | Linea and Lineth |
 
@@ -22,8 +20,9 @@ component/theme layout.
    value, or behavior you haven't verified against source code, a spec, or another
    authoritative reference. If uncertain, mark it `[VERIFY]` (see `editorial-voice.mdc`).
 2. **Use Linea and Lineth precisely.** They're related but distinct terms. Check
-   [`/protocol/linea-vs-lineth`](docs/protocol/linea-vs-lineth.mdx) before asserting which
-   one applies to a claim, and don't guess from memory. See `.cursor/rules/terminology.mdc`.
+   the definitions in `.cursor/rules/terminology.mdc` before asserting which one applies
+   to a claim, and don't guess from memory. Lineth itself is documented at
+   [docs.lineth.io](https://docs.lineth.io), not in this repository.
 3. **Never hardcode brand colors, spacing, or radii in `src/`.** Use the `var(--linea-*)`
    design tokens in `src/css/tokens.css`. See `.cursor/rules/css-styling.mdc`.
 4. **Verify before requesting review.** Preview locally with `npm run start`, and confirm

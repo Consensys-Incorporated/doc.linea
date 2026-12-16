@@ -68,25 +68,6 @@
   text-align: center;
 }
 
-.subtitle + .subtitle {
-  margin-top: 12px;
-}
-
-/* The global `a:not(...)` reset in base.css colors links via
-   --linea-link-highlight-color, and PostCSS expands its :not() list into a
-   chained selector whose specificity can't be beaten naturally. Override the
-   token locally instead so the global rule resolves to cyan on the
-   always-navy hero in both themes (no !important needed). */
-.subtitle .subtitleLink {
-  --linea-link-highlight-color: var(--linea-brand-cyan);
-  font-weight: 700;
-  transition: color 0.3s ease;
-}
-
-.subtitle .subtitleLink:hover {
-  --linea-link-highlight-color: var(--linea-white);
-}
-
 @media (max-width: 1250px) {
   .logo {
     height: 38px;

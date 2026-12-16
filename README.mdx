@@ -13,7 +13,7 @@ v3 and deployed on Vercel.
 - [Live site: docs.linea.build](https://docs.linea.build/)
 - [Documentation for builders](https://docs.linea.build/)
 - [Lineth monorepo (open-source stack source)](https://github.com/LFDT-Lineth/lineth-monorepo)
-- [Linea and Lineth explained](https://docs.linea.build/protocol/linea-vs-lineth)
+- [Lineth documentation: docs.lineth.io](https://docs.lineth.io)
 - [Community forum](https://community.linea.build/)
 - [X](https://x.com/LineaBuild)
 - [Create an issue](https://github.com/Consensys-Incorporated/doc.linea/issues)
@@ -31,8 +31,7 @@ This documentation repository is built using
 
 ## What this repo documents
 
-This repository is the source for docs.linea.build, which documents **both**
-Linea and Lineth:
+This repository is the source for docs.linea.build, which documents Linea:
 
 - **Linea** is the public, permissionless zkEVM Layer 2 network, along with its
   brand, token, tokenomics, and governance.
@@ -41,20 +40,18 @@ Linea and Lineth:
   Lineth is an enterprise-grade EVM layer 2 framework for developing public,
   permissioned or private networks.
 
-Linea Mainnet is built on Lineth. For the authoritative distinction, see
-[Linea and Lineth](https://docs.linea.build/protocol/linea-vs-lineth). The
-Lineth source code lives in the
+Linea Mainnet is built on Lineth. The Lineth stack and protocol documentation
+lives at [docs.lineth.io](https://docs.lineth.io), and the Lineth source code
+lives in the
 [LFDT-Lineth monorepo](https://github.com/LFDT-Lineth/lineth-monorepo).
 
-The site is organized into four documentation tabs plus a changelog, each
+The site is organized into two documentation tabs plus a changelog, each
 mapping to a top-level directory under `docs/`:
 
 | Tab           | Documents        | Audience                                                                                                                                   | Directory        |
 | ------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ---------------- |
-| Linea Mainnet | Linea            | Users and app builders transacting on and building for Linea Mainnet and Sepolia                                                           | `docs/network`   |
-| Lineth Stack  | Lineth           | Operators deploying and running their own networks on Lineth                                                                               | `docs/stack`     |
-| Protocol      | Lineth           | Readers learning how the Lineth protocol works (zero-knowledge proofs, prover, architecture, contracts)                                    | `docs/protocol`  |
-| Reference     | Linea and Lineth | Developers using the Linea JSON-RPC API, smart contract reference, Linea SDK, and Token API                                                | `docs/reference` |
+| Documentation | Linea            | Users and app builders transacting on and building for Linea Mainnet and Sepolia                                                           | `docs/network`   |
+| Reference     | Linea and Lineth | Developers using the Linea JSON-RPC API, Linea SDK, and Token API, plus the glossary                                                       | `docs/reference` |
 | Changelog     | Linea and Lineth | Releases, upgrades, and tooling updates across the Lineth stack and protocol and the Linea network, plus the Linea Security Council record | `docs/changelog` |
 
 ## Repository structure
@@ -64,10 +61,8 @@ The directories you are most likely to touch:
 ```
 doc.linea/
 ├── docs/
-│   ├── network/         # Linea Mainnet tab
-│   ├── protocol/        # Protocol tab: the Lineth protocol (includes linea-vs-lineth.mdx and the glossary)
-│   ├── stack/           # Lineth Stack tab: the open-source stack operators deploy
-│   ├── reference/       # Reference tab (smart-contracts/ is auto-generated, don't edit)
+│   ├── network/         # Documentation tab
+│   ├── reference/       # Reference tab (glossary.mdx is auto-generated, don't edit)
 │   └── changelog/       # Releases across Lineth and the Linea network, plus the security council record
 ├── static/img/          # Images and SVGs, mirroring the docs/ structure
 └── src/                 # Site components, theme, and CSS (see "Working with AI agents")

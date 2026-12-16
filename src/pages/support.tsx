@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "@docusaurus/Link";
-import { DiscordIcon, GitHubIcon } from "@site/src/components/icons";
 
 import styles from "./support.module.css";
 
@@ -15,8 +14,8 @@ const Layout: React.FC<LayoutProps> = require("@theme/Layout").default;
 export default function Support(): React.ReactNode {
   return (
     <Layout
-      title="Linea and Lineth help resources"
-      description="Find help and community resources for Linea Mainnet users, developers building on Linea, and Lineth stack operators and evaluators.">
+      title="Linea help resources"
+      description="Find help and community resources for Linea Mainnet users and developers building on Linea.">
       <main className={styles.page}>
         <section className={styles.hero}>
           <div className={styles.heroContent}>
@@ -62,41 +61,6 @@ export default function Support(): React.ReactNode {
                   to="https://linea.build/hub">
                   <span>Linea Hub</span>
                   <p>Explore apps and tokens, or list your app on Linea.</p>
-                </Link>
-              </div>
-            </div>
-
-            <div className={styles.audienceSection}>
-              <h2>Lineth stack operators and evaluators</h2>
-              <div className={styles.resourceGrid}>
-                <Link
-                  className={styles.resourceCard}
-                  to="https://github.com/LFDT-Lineth/lineth-monorepo">
-                  <div className={styles.resourceTitle}>
-                    <GitHubIcon
-                      className={styles.resourceIcon}
-                      aria-hidden="true"
-                    />
-                    <span>Lineth on GitHub</span>
-                  </div>
-                  <p>
-                    Explore the source code for the Lineth open-source stack.
-                  </p>
-                </Link>
-                <Link
-                  className={styles.resourceCard}
-                  to="https://discord.gg/hyperledger">
-                  <div className={styles.resourceTitle}>
-                    <DiscordIcon
-                      className={styles.resourceIcon}
-                      aria-hidden="true"
-                    />
-                    <span>LF Decentralized Trust Discord</span>
-                  </div>
-                  <p>
-                    Join the open-source community for LF Decentralized Trust
-                    projects on Discord.
-                  </p>
                 </Link>
               </div>
             </div>

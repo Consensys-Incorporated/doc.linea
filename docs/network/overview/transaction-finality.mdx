@@ -18,13 +18,13 @@ finality</GlossaryTerm> in approximately 1 second.
 The <GlossaryTerm term="Coordinator">coordinator</GlossaryTerm> then groups blocks into a batch and submits it to Ethereum.
 The <GlossaryTerm term="Prover">prover</GlossaryTerm> generates a <GlossaryTerm term="Zero-knowledge proof">ZK
 proof</GlossaryTerm> for the batch, which is verified by the
-[Linea rollup contract](/protocol/architecture/smart-contracts) on L1.
+[Linea rollup contract](https://docs.lineth.io/protocol/architecture/smart-contracts) on L1.
 Once the L1 block containing the proof is
 [finalized by Ethereum's consensus](https://ethereum.org/developers/docs/consensus-mechanisms/pos#finality),
 the transaction reaches <GlossaryTerm term="Hard finality">hard finality</GlossaryTerm>.
 
-For the full protocol-level breakdown, see
-[Architecture: Transaction lifecycle](/protocol/architecture#transaction-lifecycle).
+For the full protocol-level breakdown, see the
+[Lineth protocol documentation](https://docs.lineth.io/protocol).
 
 ## Soft finality
 
@@ -42,7 +42,7 @@ For most application use cases, including swaps, transfers, and in-app interacti
 ## Hard finality
 
 Hard finality is reached when the ZK proof covering your transaction's batch has been verified by the
-[Linea rollup contract](/protocol/architecture/smart-contracts) on Ethereum, and the L1 block containing that
+[Linea rollup contract](https://docs.lineth.io/protocol/architecture/smart-contracts) on Ethereum, and the L1 block containing that
 verification transaction is itself
 [finalized by Ethereum's consensus](https://ethereum.org/developers/docs/consensus-mechanisms/pos#finality)
 (two epochs / ~12.8 minutes).
@@ -62,7 +62,7 @@ where Ethereum-level security guarantees are needed.
 
 | Use case                   | Finality needed | Why                                                                                                                                                        |
 | -------------------------- | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| In-app transactions, swaps | Soft            | Once confirmed on Linea, the transaction is in the canonical chain and [will not be reversed](/protocol/reference/zero-knowledge-glossary#reorg) by the L2 |
+| In-app transactions, swaps | Soft            | Once confirmed on Linea, the transaction is in the canonical chain and [will not be reversed](../../reference/glossary.mdx#reorg) by the L2 |
 | Bridge withdrawals to L1   | Hard            | Funds must be provably settled on Ethereum                                                                                                                 |
 | CEX deposits               | Hard            | Exchanges require irreversibility                                                                                                                          |
 | Onchain gaming, NFT mints  | Soft            | Speed matters, because Linea does not reorg after soft finality                                                                                            |
@@ -138,8 +138,8 @@ finalized state, use the `finalized` JSON-RPC tag described above.
 
 ## Next steps
 
-- Understand how the [protocol architecture](/protocol/architecture) supports finality, including
-  the full [transaction lifecycle](/protocol/architecture#transaction-lifecycle)
+- Understand how the [Lineth protocol architecture](https://docs.lineth.io/protocol) supports
+  finality, including the full transaction lifecycle
 - Learn about [predictable pricing](/network/overview/predictable-pricing) on Linea
 - [Run a node](/network/how-to/run-a-node) to query finality state yourself
-- Learn how to [submit forced transactions](/protocol/how-to/forced-transactions) directly to L1
+- Learn how to [submit forced transactions](https://docs.lineth.io/protocol/how-to/forced-transactions) directly to L1
