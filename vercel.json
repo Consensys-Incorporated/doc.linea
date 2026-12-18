@@ -1,5 +1,5 @@
 {
-  "installCommand": "npx -y npm@12.2.1 ci",
+  "installCommand": "npx -y npm@12.2.3 ci",
   "cleanUrls": true,
   "trailingSlash": false,
   "routes": [
