@@ -3,3 +3,5 @@
 # Vale treats each line as a case-sensitive regular expression.
 Turnkey(?:'s)?
 [Pp]asskeys?
+CoinStats
+PnL
