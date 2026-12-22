@@ -93,7 +93,6 @@ After creating the page, remind the user to:
 
 1. Add a redirect to `vercel.json` if any page was moved, renamed, or removed. See
    `.cursor/rules/contributor-workflow.mdc`.
-2. Preview locally with `npm run start`.
-3. Run `npm run lint` and `npm run typecheck` before opening a PR.
-4. Link the issue from Step 1 in the pull request description (see
+2. Verify once, as in `AGENTS.md` rule 4.
+3. Link the issue from Step 1 in the pull request description (see
    [CONTRIBUTING.md](../../../CONTRIBUTING.md)).
