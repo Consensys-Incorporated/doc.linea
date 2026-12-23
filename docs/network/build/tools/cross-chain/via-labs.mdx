@@ -1,0 +1,65 @@
+---
+title: VIA Labs
+description: >-
+  Send messages between contracts on Linea and contracts on other chains with the VIA cross-chain
+  messaging protocol.
+---
+
+[VIA](https://vialabs.tech) is a cross-chain messaging protocol developed by VIA Labs.
+It carries data between your contract on Linea and your contracts on other EVM and non-EVM chains.
+
+## How it works
+
+You deploy and own the contracts that send and receive messages.
+Each contract inherits `ViaIntegrationV1` and connects to the VIA gateway, a contract that VIA Labs
+deploys on each supported chain.
+
+1. Your contract on the source chain calls `messageSend()`, which passes the message to the gateway
+   on that chain.
+2. The message waits for the number of block confirmations that your contract sets.
+3. Signers, which are offchain nodes that watch the gateways, confirm that the message was sent and
+   then sign it.
+4. A relayer delivers the signed message to the gateway on the destination chain.
+5. The destination gateway verifies the signatures and calls `messageProcess()` on your receiving
+   contract.
+
+You can also run your own signers and require their signatures on your messages.
+
+## Contract address
+
+<table>
+  <thead>
+    <tr>
+      <th>Network</th>
+      <th>Chain ID</th>
+      <th>VIA gateway address</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Linea Mainnet</td>
+      <td>59144</td>
+      <td>
+        <a href="https://lineascan.build/address/0xdD19500d7022f03ed51938e3a336e922FE982A56">0xdD19500d7022f03ed51938e3a336e922FE982A56</a>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## Get started
+
+1. Follow the [Hello World guide](https://developer.vialabs.tech/docs/examples/hello-world/) to
+   deploy a contract on two testnets and send a message between them.
+2. Deploy your contract on Linea Mainnet and pass the gateway address above to
+   `setMessageGateway()`.
+3. Register your contracts on the other chains with `setMessageEndpoints()`.
+   For their chain IDs and gateway addresses, see
+   [Supported Networks](https://developer.vialabs.tech/docs/general/supported-networks/).
+
+## Resources
+
+- [VIA developer docs](https://developer.vialabs.tech/docs/)
+- [Contract source and interfaces](https://developer.vialabs.tech/docs/general/contract-source/)
+- [Audit reports](https://developer.vialabs.tech/docs/general/audits/)
+- [VIA Scan](https://scan.vialabs.tech), to look up a message by its transaction
+- [Discord](https://discord.gg/h4rBhukkWz)
