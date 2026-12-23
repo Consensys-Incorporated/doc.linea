@@ -25,10 +25,8 @@ component/theme layout.
    [docs.lineth.io](https://docs.lineth.io), not in this repository.
 3. **Never hardcode brand colors, spacing, or radii in `src/`.** Use the `var(--linea-*)`
    design tokens in `src/css/tokens.css`. See `.cursor/rules/css-styling.mdc`.
-4. **Verify before requesting review.** Preview locally with `npm run start`, and confirm
-   `npm run build` succeeds.
-5. **Check the site locally.** Run `npm run lint`, `npm run typecheck`, and
-   `npm run build` before requesting review. See
+4. **Verify once, after your last change.** Run `npm run lint`, `npm run typecheck`, and
+   `npm run build`. For visual changes, preview with `npm run start`. See
    [Quality checks before pushing](README.mdx#quality-checks-before-pushing).
 
 ## AI guidance

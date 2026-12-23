@@ -62,6 +62,6 @@ project's information current after merge.
 
 - Follow [Conventional Commits](https://www.conventionalcommits.org/) (`docs: clarify
   bridging guide`); `commitlint` enforces this.
-- Run `npm run lint` and `npm run typecheck` locally before pushing.
+- Verify once, as in `AGENTS.md` rule 4.
 - Return to open PRs for review feedback. PRs inactive for three months after review get
   closed (see CONTRIBUTING.md).
